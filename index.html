@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Có một chiếc đèn chờ bạn thắp – Giáng sinh an lành</title>
+  <meta name="description" content="Một tấm thiệp Noel gửi riêng cho bạn. Mở ra và chạm vào chiếc đèn ông sao.">
+  <meta name="theme-color" content="#0d0f2c">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Có một chiếc đèn chờ bạn thắp">
+  <meta property="og:description" content="Một tấm thiệp Noel gửi riêng cho bạn.">
+  <!-- __SITE_URL__ được GitHub Actions thay bằng địa chỉ thật khi xuất bản -->
+  <meta property="og:image" content="__SITE_URL__/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Patrick+Hand&family=Phudu:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    (function (c) {
+      c.add('js', 'locked');
+      // Tôn trọng cài đặt "giảm chuyển động" của máy, trừ khi người xem đã bấm bật
+      var on; try { on = localStorage.getItem('motion') === 'on'; } catch (e) {}
+      if (!on && matchMedia('(prefers-reduced-motion: reduce)').matches) c.add('calm');
+    })(document.documentElement.classList);
+  </script>
+</head>
+<body>
+  <canvas id="snow" aria-hidden="true"></canvas>
+
+  <button id="sound" class="sound" type="button" aria-pressed="false" aria-label="Bật nhạc" hidden>
+    <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  </button>
+
+  <main>
+    <!-- 1. Con hẻm và chiếc đèn -->
+    <section class="hero" id="hero">
+      <div class="sky sky-dark" aria-hidden="true"></div>
+      <div class="sky sky-lit" aria-hidden="true"></div>
+      <div class="stars" id="stars" aria-hidden="true"></div>
+      <div class="moon" id="moon" aria-hidden="true"></div>
+      <div class="skyline" id="skyline" aria-hidden="true"></div>
+      <div class="wire wire-hero" data-sag="46" aria-hidden="true"></div>
+
+      <button class="hang hang-main" id="mainLantern" type="button" aria-label="Thắp đèn ông sao"></button>
+
+      <div class="hero-text">
+        <div class="cover" id="cover">
+          <p class="cover-to">Gửi <span data-to>bạn</span>,</p>
+          <p class="cover-line">Trong hẻm có một chiếc đèn chưa ai thắp.</p>
+          <p class="cover-hint">Chạm vào đèn để thắp sáng</p>
+          <button class="motion" id="motion" type="button">Máy bạn đang tắt chuyển động. <u>Bật cho thiệp này</u></button>
+        </div>
+        <div class="greeting" id="greeting">
+          <h1 id="title" aria-label="Giáng sinh an lành"></h1>
+          <p>Chúc <span data-to>bạn</span> một mùa Noel ấm áp.</p>
+          <a class="go" href="#wishes">Đi vào hẻm
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v13M4.5 10.5 10 16l5.5-5.5"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="alley">
+      <!-- 2. Năm lời chúc -->
+      <section class="wishes" id="wishes">
+        <div class="lanterns" id="lanterns">
+          <div class="wire" data-sag="26" aria-hidden="true"></div>
+        </div>
+        <div class="wish" id="wish" aria-live="polite">
+          <h2>Năm chiếc đèn, năm điều chúc</h2>
+          <p>Chạm từng chiếc để mở.</p>
+        </div>
+      </section>
+
+      <!-- 3. Trang trí cây thông -->
+      <section class="tree" id="tree">
+        <div class="head reveal">
+          <h2 id="treeTitle">Cây thông còn trống</h2>
+          <p id="treeText" aria-live="polite">Chạm lên cây để treo đồ. Đủ 8 món là cây sáng đèn.</p>
+        </div>
+        <div class="tree-stage reveal" id="treeStage"></div>
+        <button class="btn btn-ghost" id="hangOne" type="button">Treo giúp một món</button>
+      </section>
+
+      <!-- 4. Ông già Noel giao quà -->
+      <section class="gift" id="gift">
+        <div class="head reveal">
+          <h2 id="giftTitle">Ông già Noel đang tới</h2>
+          <p id="giftText" aria-live="polite">Hẻm nhỏ quá, tuần lộc không vào được.</p>
+        </div>
+        <div class="road" id="road">
+          <div class="santa" id="santa" aria-hidden="true"></div>
+          <button class="box" id="box" type="button" aria-label="Mở hộp quà"></button>
+          <article class="letter" id="letter" tabindex="-1">
+            <p class="l-to">Gửi <span data-to>bạn</span>,</p>
+            <div id="letterBody"></div>
+            <p class="l-from" id="letterFrom"></p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 5. Gửi tiếp -->
+      <section class="share" id="share">
+        <div class="head reveal">
+          <h2>Thắp đèn cho một người nữa</h2>
+          <p>Điền tên và lời nhắn, bạn sẽ có một link thiệp riêng để gửi đi.</p>
+        </div>
+        <form id="form" class="card reveal" autocomplete="off">
+          <label>Gửi tới
+            <input name="to" maxlength="40" placeholder="Ví dụ: Lan" required>
+          </label>
+          <label>Lời nhắn
+            <textarea name="msg" maxlength="400" rows="4" placeholder="Để trống sẽ dùng lời chúc có sẵn"></textarea>
+          </label>
+          <label>Người gửi
+            <input name="from" maxlength="40" placeholder="Tên của bạn">
+          </label>
+          <button class="btn" type="submit">Tạo link thiệp</button>
+          <div class="result" id="result" hidden>
+            <label>Link thiệp của bạn
+              <input id="link" readonly>
+            </label>
+            <div class="row">
+              <button class="btn" id="copy" type="button">Sao chép link</button>
+              <button class="btn btn-line" id="native" type="button" hidden>Gửi qua ứng dụng</button>
+              <a class="btn btn-line" id="preview" target="_blank" rel="noopener">Xem thử</a>
+            </div>
+            <p class="status" id="status" role="status"></p>
+          </div>
+        </form>
+        <p class="bye">Giáng sinh an lành, <span data-to>bạn</span> nhé.</p>
+      </section>
+    </div>
+  </main>
+
+  <noscript><p style="padding:2rem;text-align:center">Giáng sinh an lành! Hãy bật JavaScript để mở tấm thiệp này.</p></noscript>
+
+  <script src="js/audio.js" defer></script>
+  <script src="js/snow.js" defer></script>
+  <script src="js/art.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
